@@ -1,0 +1,178 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab Flood Relief - Sarhadi People Welfare Society</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .donate-button {
+            margin: 20px 0;
+        }
+        .donate-button a {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .donate-button a:hover {
+            background-color: #0056b3;
+        }
+        .bank-details, .upi-details {
+            margin: 20px 0;
+            font-size: 16px;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .bank-details h3, .upi-details h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .qr-code {
+            margin: 20px 0;
+        }
+        .images {
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .image-item {
+            text-align: center;
+        }
+        .image-item img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 5px;
+        }
+        .contact {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        ul {
+            text-align: left;
+            color: #555;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Support Punjab Flood Relief</h1>
+        <p>The catastrophic floods in Punjab have left thousands of families homeless, hungry, and in desperate need of help. Homes have been washed away, crops destroyed, and access to clean water and medical care is scarce. Sarhadi People Welfare Society is working tirelessly to provide immediate relief to these communities. Your donation will directly fund:</p>
+        <ul>
+            <li>Food packets and clean drinking water to sustain families.</li>
+            <li>Temporary shelters and blankets to protect against harsh conditions.</li>
+            <li>Medical supplies to treat injuries and prevent disease outbreaks.</li>
+        </ul>
+        <p>Every contribution brings hope and recovery to those who have lost everything. Join us in rebuilding Punjab—donate today!</p>
+        
+        <div class="donate-button">
+            <a href="upi://pay?pa=itisk0230@okicici&pn=Sarhadi%20People%20Welfare%20Society&tn=Punjab%20Flood%20Relief%20Donation&cu=INR" target="_blank">Donate via Google Pay</a>
+        </div>
+        
+        <div class="bank-details">
+            <h3>Donate via Bank Transfer</h3>
+            <p><strong>Account Name:</strong> Sarhadi People Welfare Society</p>
+            <p><strong>Account Number:</strong> 02811100000559</p>
+            <p><strong>IFSC Code:</strong> PSIB0000281</p>
+            <p><strong>Bank Name:</strong> Punjab and Sind Bank, Dhariwal</p>
+        </div>
+        
+        <div class="upi-details">
+            <h3>Donate via Google Pay / UPI</h3>
+            <p>Use our UPI ID: <strong>itisk0230@okicici</strong></p>
+            <p>Or scan the QR code below:</p>
+            <div class="qr-code">
+                <!-- Replace with the actual uploaded QR code URL -->
+                <img src="YOUR_QR_CODE_IMAGE_URL" alt="UPI QR Code" width="200">
+            </div>
+        </div>
+        
+        <div class="images">
+            <div class="image-item">
+                <img src="YOUR_RESCUE_IMAGE_URL" alt="Rescue operation in Punjab floodwaters">
+                <p>Rescue operation in Punjab floodwaters, September 2025</p>
+            </div>
+            <div class="image-item">
+                <img src="YOUR_CATTLE_RESCUE_IMAGE_URL" alt="Guiding cattle through floods in Punjab">
+                <p>Guiding cattle through floods in Punjab, September 2025</p>
+            </div>
+        </div>
+        
+        <p class="contact">For inquiries or donation receipts, contact us at: <a href="mailto:advinderjitbajwa@gmail.com">advinderjitbajwa@gmail.com</a></p>
+    </div>
+</body>
+</html>
